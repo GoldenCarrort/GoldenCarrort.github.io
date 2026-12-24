@@ -1,0 +1,21 @@
+# 依赖与构建产物（由 npm ci / hexo generate 生成，不要提交）
+node_modules/
+public/
+db.json
+
+# Hexo 本地缓存与部署缓存
+.hexo/
+.deploy_git/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 日志与本地环境变量
+*.log
+.env
+.env.local
+
+# 注意：package-lock.json 必须提交，Actions 里的 npm ci 依赖它

@@ -1,0 +1,63 @@
+name: Deploy Hexo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # 允许在 Actions 页面手动触发一次完整构建
+  workflow_dispatch:
+
+# deploy-pages 需要这三个权限，使用内置的 GITHUB_TOKEN，无需配置任何 Secret
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 只让最近一次部署跑完，不打断正在进行的发布
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build with Hexo
+        run: |
+          npm run build
+          # 绕过 GitHub Pages 默认的 Jekyll 处理，保留下划线开头的目录
+          touch public/.nojekyll
+          echo "Generated files:"
+          find public -type f | wc -l
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
