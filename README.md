@@ -3,9 +3,20 @@
 用 **Hexo 8 + Butterfly 主题** 生成静态博客，由 **GitHub Actions** 自动部署到 **GitHub Pages**。
 全程免费，Markdown 写作，`git push` 即发布，所有内容都在 Git 里可回滚。
 
-- 线上地址：https://GoldenCarrort.github.io
+- 线上地址：https://goldencarrort.github.io/
 - 主题：Butterfly 5.7.3（暗色模式、目录、本地搜索、字数统计）
 - Node 要求：>= 20.19.0（本仓库工作流固定用 22）
+
+## 想搭一个同款？
+
+这个仓库本身就是完整模板，按这个顺序看就能复现：
+
+1. [线上站点](https://goldencarrort.github.io/) —— 先看成品
+2. [部署链路与排错笔记](https://goldencarrort.github.io/posts/hexo-github-pages-deploy/) —— 从 push 到上线的完整链路和报错速查表
+3. [Markdown 写作速查](https://goldencarrort.github.io/posts/markdown-writing-guide/) —— front-matter、图片、代码块、站内链接
+4. 源码与提交历史：`git clone https://github.com/GoldenCarrort/GoldenCarrort.github.io.git`
+
+克隆后改 `_config.yml` 里的 `title` / `url` / `author`，以及 `_config.butterfly.yml` 里的菜单和社交链接，再按下面的「首次部署清单」走一遍即可。Giscus 评论的 `repo_id` / `category_id` 与账号绑定，需要到 https://giscus.app/ 重新生成。
 
 ## 日常写作
 
