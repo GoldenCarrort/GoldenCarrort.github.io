@@ -12,6 +12,7 @@ menu:
   归档: /archives/ || fas fa-archive
   标签: /tags/ || fas fa-tags
   分类: /categories/ || fas fa-folder-open
+  留言板: /message/ || fas fa-comments
   关于: /about/ || fas fa-user
 
 code_blocks:
@@ -126,3 +127,28 @@ CDN:
   internal_provider: local
   third_party_provider: jsdelivr
   version: true
+
+# ---------------------------------------------------------------
+# 评论：Giscus（评论存放在本仓库的 GitHub Discussions 里）
+# repo_id / category_id 由 https://giscus.app/ 生成，与仓库和 Announcements 分类绑定。
+# 换仓库或换分类时需要重新生成这两个 ID。
+# ---------------------------------------------------------------
+comments:
+  use: Giscus
+  text: true
+  lazyload: false
+  count: false
+
+giscus:
+  repo: GoldenCarrort/GoldenCarrort.github.io
+  repo_id: R_kgDOWgNDRg
+  category_id: DIC_kwDOWgNDRs4DORB-
+  light_theme: light
+  dark_theme: dark
+  js: https://giscus.app/client.js
+  option:
+    data-lang: zh-CN
+    data-input-position: bottom
+    data-emit-metadata: '0'
+    data-strict: '0'
+    data-reactions-enabled: '1'
