@@ -88,15 +88,29 @@ GitHub 已不支持用账号密码推送，需要一个 **Personal Access Token*
 
 完整排错笔记：`source/_posts/hexo-github-pages-deploy.md`。
 
+## 搜索引擎收录（已配置）
+
+- `source/robots.txt`：`Allow: /` + 指向 `https://goldencarrort.github.io/sitemap.xml`
+- `source/BingSiteAuth.xml`：Bing Webmaster Tools 所有权验证文件（公开校验码，非密钥）
+- `_config.yml` 的 `pretty_urls.trailing_index/trailing_html` 必须为 `false`，否则 canonical 会带 `index.html`，Bing 会把 `/` 判为备用版本而拒绝索引
+- **IndexNow 自动通知**：`scripts/indexnow.mjs` 会在每次部署完成后，把本次 push 变动的 URL POST 到 `https://api.indexnow.org/indexnow`，通知 Bing / Yandex / Naver / Seznam / Yep。只推增量，不重复推全站
+- key 文件 `source/<32位key>.txt` 内容为 key 本身，必须能通过 `https://goldencarrort.github.io/<key>.txt` 公开访问。轮换 key 只需替换该文件，脚本会自动识别新 key，无需改代码
+- 本地调试：`INDEXNOW_DRY_RUN=1 INDEXNOW_BASE=HEAD^ node scripts/indexnow.mjs`
+- 通知失败不会让部署变红（工作流里 `continue-on-error: true`）；到 Bing Webmaster Tools 左侧 **IndexNow** 看提交统计与失败原因
+
 ## 目录结构
 
 ```
 .
-├── .github/workflows/deploy.yml   # push → 构建 → 部署
+├── .github/workflows/deploy.yml   # push → 构建 → 部署 → IndexNow 通知
+├── scripts/indexnow.mjs          # 按本次 push 的 diff 推送变更 URL
 ├── source/
 │   ├── _posts/                   # 所有 Markdown 文章
 │   ├── about|tags|categories/    # 独立页面
-│   └── img/                      # 本地图片（SVG，无外链图床）
+│   ├── img/                      # 本地图片（SVG，无外链图床）
+│   ├── <key>.txt                 # IndexNow key 文件
+│   ├── robots.txt / BingSiteAuth.xml
+│   └── message/index.md          # 留言板
 ├── scaffolds/post.md             # 新文章 front-matter 模板
 ├── _config.yml                   # Hexo 站点配置
 ├── _config.butterfly.yml          # 主题覆盖配置（不要改 node_modules）

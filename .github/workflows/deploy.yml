@@ -61,3 +61,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # 部署完成后，把本次变动的页面通过 IndexNow 通知 Bing 等搜索引擎
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Notify IndexNow about changed URLs
+        continue-on-error: true # 通知失败不影响站点部署结果
+        env:
+          INDEXNOW_BASE: ${{ github.event.before }}
+          INDEXNOW_HEAD: ${{ github.event.after }}
+        run: node scripts/indexnow.mjs
