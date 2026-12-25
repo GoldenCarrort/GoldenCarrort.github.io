@@ -17,9 +17,11 @@ url: https://GoldenCarrort.github.io
 root: /
 permalink: posts/:title/
 permalink_defaults:
+# pretty URLs：canonical 与 sitemap 用不带 index.html 的干净地址
+# （否则 Bing 会把 /xxx/ 判为 /xxx/index.html 的备用版本而拒绝索引）
 pretty_urls:
-  trailing_index: true
-  trailing_html: true
+  trailing_index: false
+  trailing_html: false
 
 # ---------------------------------------------------------------
 # Directory
